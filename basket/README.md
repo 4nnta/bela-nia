@@ -9,7 +9,7 @@ motion sensor and the foot pedal (hold = sustain, tap = loop).
 | Dry rice | tosses, shakes, gentle handling | the piezos as they are: base left, wall right. It steps aside for the rain as you swirl harder, and while the pedal is held (`dryDuck` in Settings.h, since 11-29) |
 | Rain | any movement: a swirl or a shake, even a slight one (since 12-07; only a swirl before, `rainOnAnyMotion`) | the rice ringing on the five ngũ cung notes; tilt picks the lead note |
 | Rain tail | after any rain (since 12-07, `rainTail`) | the same five notes as pure tones, fading over 30 s after you stop, like a synth's long release; notes from earlier tilts keep ringing under the new one. Goes into the loop with everything else (`rainTailInLoop`) |
-| Shaker | shake | the rice's high end, panned with a left–right shake, nearer/brighter or further/darker with a front–back one |
+| Shaker | shake | the rice's high end, panned with a left–right shake, nearer/brighter or further/darker with a front–back one. With peanuts (little high end) it sits about 28 dB under the mix while shaking, so the pan and brightness are barely heard (measured 12-15 on a replayed take); raise `shakerLevel` to bring it out |
 | Beat | toss and catch | the catch's thump rung into a kick or snare; a higher toss is a bigger hit |
 | Hold | pedal held (longer than 0.3 s) | rings last 5 s instead of 0.8 s, and the last 1.5 s freezes into a grain cloud that rings through the notes |
 | Loop | pedal tapped (shorter than 0.3 s) | the bar you just played repeats at the set tempo (`loopTempo`, `loopBars`); each later tap adds the bar you just played on top, and a double tap clears it (overdub since 12-06; the loop since 11-29, `Looper.h`) |

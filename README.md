@@ -15,7 +15,7 @@ Queen Mary University of London, December 2026.
 | --- | --- |
 | Tilt (flat, 12, 3, 6 or 9 o'clock) | chooses one of five notes of the Vietnamese pentatonic scale (*ngũ cung*): Hò, Xự, Xang, Xê, Cống |
 | Any movement | the grain rings on the five notes like tuned rain, with a long tail |
-| Shake | a shaker made from the grain's high end, panned with the shake |
+| Shake | a shaker made from the grain's high end, panned with the shake (faint with peanuts, which have little high end: about 28 dB under the mix) |
 | Toss and catch | the catch's thump rung into a kick or snare |
 | Hold the foot pedal | the notes ring longer and the last moment freezes into a grain cloud |
 | Tap the foot pedal | loops the bar you just played; more taps add layers, a double tap clears |
