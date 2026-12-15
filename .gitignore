@@ -1,0 +1,9 @@
+# Builds of the offline tools
+offline/*
+!offline/*.cpp
+!offline/*.h
+!offline/*.py
+# Recorded takes and renders
+*.wav
+*.csv
+.DS_Store
