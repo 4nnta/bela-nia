@@ -1,0 +1,272 @@
+/*
+ * Nia project site: one stylesheet for index.html and paper.html.
+ * Plain CSS, no external fonts or libraries, so the site works offline
+ * and on GitHub Pages without a build step.
+ */
+
+/* Colours: warm rice-paper light theme, checked for AA contrast. */
+:root {
+  --page-background: #faf7f0;
+  --text-colour: #1f1d1a;
+  --muted-text-colour: #4a463f;
+  --accent-colour: #3f5f2a;
+  --rule-colour: #d9d1c0;
+  --panel-background: #f1ebde;
+  --todo-background: #fff1b8;
+  --todo-text-colour: #3d2f00;
+  --todo-border-colour: #c9a400;
+  --content-width: 42rem;
+}
+
+/* Dark theme: its own colours, not an automatic inversion. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page-background: #1b1a17;
+    --text-colour: #ece7dc;
+    --muted-text-colour: #c4bdb0;
+    --accent-colour: #b3d395;
+    --rule-colour: #45413a;
+    --panel-background: #26241f;
+    --todo-background: #4a3d00;
+    --todo-text-colour: #fff6cc;
+    --todo-border-colour: #d8b300;
+  }
+}
+
+/* Base text: system fonts, comfortable line length and spacing. */
+html {
+  font-size: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--page-background);
+  color: var(--text-colour);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans",
+    "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+/* Lets keyboard users jump past the navigation. */
+.skip-link {
+  position: absolute;
+  left: -999rem;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--text-colour);
+  color: var(--page-background);
+  z-index: 10;
+}
+
+/* Header and navigation. */
+.site-header {
+  border-bottom: 1px solid var(--rule-colour);
+}
+
+.site-header-inner,
+main,
+.site-footer-inner {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.site-header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+.site-name {
+  font-weight: 700;
+  font-size: 1.125rem;
+  color: var(--text-colour);
+  text-decoration: none;
+}
+
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav a[aria-current="page"] {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Links and keyboard focus. */
+a {
+  color: var(--accent-colour);
+  text-underline-offset: 0.15em;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--accent-colour);
+  outline-offset: 2px;
+}
+
+/* Headings. */
+h1 {
+  font-size: 2.25rem;
+  line-height: 1.15;
+  margin: 2.5rem 0 0.25rem;
+}
+
+h2 {
+  font-size: 1.5rem;
+  line-height: 1.25;
+  margin: 2.75rem 0 0.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule-colour);
+}
+
+.tagline {
+  margin: 0 0 1.5rem;
+  font-size: 1.25rem;
+  color: var(--muted-text-colour);
+}
+
+.lead {
+  font-size: 1.1875rem;
+}
+
+/* The list of gestures and the list of problems. */
+.gesture-list,
+.trial-list {
+  padding-left: 1.25rem;
+}
+
+.gesture-list li,
+.trial-list li {
+  margin-bottom: 0.6rem;
+}
+
+/* Figures: photos, the video and their placeholders. */
+figure {
+  margin: 2rem 0;
+}
+
+figure img,
+figure video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  background: var(--panel-background);
+}
+
+/* Tall photos stay a sensible height. */
+figure img.portrait {
+  max-width: 26rem;
+  margin: 0 auto;
+}
+
+/* Two photos side by side, stacked on narrow screens. */
+.figure-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+@media (max-width: 36rem) {
+  .figure-pair {
+    grid-template-columns: 1fr;
+  }
+}
+
+figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+  color: var(--muted-text-colour);
+}
+
+/* A visible box where a photo still has to go. */
+.media-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 3;
+  padding: 1rem;
+  border: 2px dashed var(--todo-border-colour);
+  border-radius: 6px;
+  background: var(--panel-background);
+  color: var(--muted-text-colour);
+  text-align: center;
+}
+
+.media-placeholder.wide {
+  aspect-ratio: 16 / 9;
+}
+
+/* TODO markers stay loud until Phong fills them in. */
+.todo {
+  padding: 0.05rem 0.35rem;
+  border: 1px solid var(--todo-border-colour);
+  border-radius: 4px;
+  background: var(--todo-background);
+  color: var(--todo-text-colour);
+  font-weight: 600;
+}
+
+p.todo {
+  padding: 0.5rem 0.75rem;
+}
+
+/* The embedded paper on paper.html. */
+.pdf-embed {
+  display: block;
+  width: 100%;
+  height: 80vh;
+  min-height: 30rem;
+  border: 1px solid var(--rule-colour);
+  border-radius: 6px;
+  background: var(--panel-background);
+}
+
+.button-link {
+  display: inline-block;
+  margin: 0.5rem 0 1.5rem;
+  padding: 0.55rem 1rem;
+  border-radius: 6px;
+  background: var(--accent-colour);
+  color: var(--page-background);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Footer. */
+.site-footer {
+  margin-top: 4rem;
+  border-top: 1px solid var(--rule-colour);
+  font-size: 0.9375rem;
+  color: var(--muted-text-colour);
+}
+
+.site-footer-inner {
+  padding-top: 1.25rem;
+  padding-bottom: 2.5rem;
+}
+
+/* Small screens: slightly smaller headings. */
+@media (max-width: 30rem) {
+  h1 {
+    font-size: 1.875rem;
+  }
+
+  h2 {
+    font-size: 1.3125rem;
+  }
+}

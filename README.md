@@ -9,6 +9,8 @@ starts as the grain itself.
 Vu Tuan Phong Pham, ECS742P Interactive Digital Multimedia Techniques,
 Queen Mary University of London, December 2026.
 
+**Website, demo video and paper: https://4nnta.github.io/bela-nia/**
+
 | You do | You hear |
 | --- | --- |
 | Tilt (flat, 12, 3, 6 or 9 o'clock) | chooses one of five notes of the Vietnamese pentatonic scale (*ngũ cung*): Hò, Xự, Xang, Xê, Cống |
@@ -25,6 +27,7 @@ Queen Mary University of London, December 2026.
 | `basket/` | **The instrument**: the Bela C++ project (`render.cpp` plus headers). Every number to tune is in `Settings.h`. Its README explains the voices, how to put it on the Bela, a bench test in build order, the recorded takes and a tuning table. |
 | `tests/piezo-bench-test/` | First hardware test: hear the two piezos in headphones and see them on the Bela scope. |
 | `tests/piezo-recorder/` | Records both line inputs to a WAV file on the Bela, for placement tests. |
+| `docs/` | The project website (served by GitHub Pages): the story for a general audience, the 2-minute demo video, photos and the paper (PDF). |
 | `offline/` | Tools that run on a laptop, using the instrument's own headers. `take_replay.cpp` replays a recorded take (the raw piezos plus the sensor log) through the same audio code, so a change can be heard and compared before it goes on the board. Also: the buzz-repair test, a loop demo, the early rain tests and a practice sample pack renderer. |
 
 ## Hardware

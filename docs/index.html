@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nia: a winnowing basket that sings</title>
+  <meta name="description"
+    content="Nia is a musical instrument made from a bamboo winnowing
+    basket. Every sound comes from the grain inside it.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the story</a>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-name" href="index.html">Nia</a>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="index.html" aria-current="page">The story</a></li>
+          <li><a href="paper.html">The paper</a></li>
+          <li><a href="https://github.com/4nnta/bela-nia">Code</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <h1>Nia</h1>
+    <p class="tagline">A winnowing basket that sings</p>
+
+    <p class="lead">
+      Nia is a musical instrument made from a bamboo basket full of
+      peanuts. You play it the way rice was once cleaned in Vietnam: by
+      tossing, swirling, shaking and tilting the basket. Every sound you
+      hear comes from the grain itself.
+    </p>
+
+    <figure>
+      <video controls preload="metadata" playsinline>
+        <source src="media/demo.mp4" type="video/mp4">
+        <p>
+          Your browser cannot play the video here.
+          <a href="media/demo.mp4">Download the demo video</a>.
+        </p>
+      </video>
+      <figcaption>
+        Demo video (2 minutes): one take in a rehearsal room.
+      </figcaption>
+    </figure>
+
+    <h2>Where the idea came from</h2>
+    <p>
+      In Vietnam, rice was traditionally cleaned in a
+      <span lang="vi"><em>nia</em></span>: a wide, shallow bamboo basket.
+      You toss the grain, swirl it and catch it, and the light husks fly
+      away. It is a skill of rhythm and body, and household work
+      traditionally done by women. The basket already makes sound, and the
+      sound follows the hands. I wanted to bring that gesture onto a stage.
+    </p>
+    <p>
+      It was not my first idea. A voice instrument leaked the raw voice
+      into the room. Scratching recorded syllables was really just a
+      sampler. Calligraphy failed because traditional Vietnamese
+      calligraphy uses Hán-Nôm characters, not Latin letters with tone
+      marks. The basket won because the material itself is the sound.
+    </p>
+
+    <h2>How you play it</h2>
+    <ul class="gesture-list">
+      <li>
+        <strong>Tilt</strong> the basket to one of five positions (flat,
+        or towards 12, 3, 6 or 9 o'clock) to choose a note.
+      </li>
+      <li>
+        <strong>Move</strong> it, and the grain rings on that note like
+        tuned rain.
+      </li>
+      <li>
+        <strong>Shake</strong> it for a bright shaker that follows your
+        arms.
+      </li>
+      <li>
+        <strong>Toss and catch</strong>: the catch becomes a drum hit,
+        bigger the longer the grain flies.
+      </li>
+      <li>
+        <strong>Hold the foot pedal</strong> to let the notes ring on.
+        <strong>Tap</strong> it to loop the bar you just played; tap again
+        to add layers.
+      </li>
+    </ul>
+    <p>
+      The five notes are the Vietnamese pentatonic scale,
+      <span lang="vi"><em>ngũ cung</em></span>, in its traditional tuning,
+      slightly apart from the notes of a piano.
+    </p>
+
+    <figure>
+      <img src="media/playing.jpg" width="1440" height="1080"
+        alt="A player in a grey sweatshirt holds the round plywood drum at
+        waist height and tips it to one side, in a rehearsal room with a
+        drum kit and amplifiers behind.">
+      <figcaption>
+        Tilting the drum chooses the note (a still from the demo video).
+      </figcaption>
+    </figure>
+
+    <h2>How I built it</h2>
+    <p>
+      My first test was a sieve with rice. It made three distinct sounds,
+      swirling, tossing and shaking, which became the main voices. I
+      wanted a faster swirl to give a higher note, but it was "quite hard
+      to do", so tilting became the way to choose notes. There are only
+      five positions, because a big tilt spills the grain.
+    </p>
+    <p>
+      One rule shaped everything: nothing is synthesised. Two contact
+      microphones, under the basket and on its wall, pick up the grain. A
+      motion sensor tells a small computer, the Bela, how to shape that
+      sound. Even the drums are the real thump of the catch.
+    </p>
+    <p>
+      I could not find a real <span lang="vi">nia</span> in the UK, so I
+      used a 24.5&nbsp;cm bamboo tray in a laser-cut plywood drum that
+      holds the electronics. A 2-metre cable runs to the Bela on a table,
+      and a foot pedal sits on the floor.
+    </p>
+    <p>
+      My most useful habit was recording every run: the raw grain sound,
+      the output and the sensor data. I could replay any run through the
+      same code on my laptop and choose between versions by ear.
+    </p>
+
+    <figure>
+      <img class="portrait" src="media/basket.jpg" width="960" height="1280"
+        alt="Seen from above: a round woven bamboo tray full of peanuts
+        under a clear lid, held in a laser-cut plywood drum. Below it, a
+        compartment holds a small circuit board, a cable socket and
+        coloured wires.">
+      <figcaption>
+        The basket in its laser-cut drum, with the electronics compartment
+        below.
+      </figcaption>
+    </figure>
+
+    <figure>
+      <div class="figure-pair">
+        <img src="media/electronics.jpg" width="1280" height="960"
+          alt="Inside the drum's compartment, under a clear lid: a long
+          strip of circuit board, a small sensor board with a green light
+          and a cable socket, joined by red, blue, orange and green wires.">
+        <img src="media/bela.jpg" width="1280" height="960"
+          alt="On a table: the small black Bela computer on a plywood base,
+          with the long cable from the drum plugged in, a power lead and a
+          grey foot pedal beside it.">
+      </div>
+      <figcaption>
+        What is inside. Left: the drum's compartment, with the circuit that
+        boosts the microphones, the motion sensor and the cable socket.
+        Right: the Bela and the foot pedal on the table.
+      </figcaption>
+    </figure>
+
+    <h2>Trials and errors</h2>
+    <p>Almost everything broke at least once.</p>
+    <ul class="trial-list">
+      <li>
+        The first sound was thin. A small buffer circuit between the
+        microphones and the Bela brought back the low end.
+      </li>
+      <li>
+        On the long cable, the motion sensor's readings leaked into the
+        audio as a buzz, exactly 100 times a second. Fixing the ground did
+        not help. Because the buzz comes at known moments, the code
+        rebuilds those tiny slices from the sound around them. That hides
+        the fault rather than fixing it.
+      </li>
+      <li>
+        Two long rehearsal recordings, one of them 54 minutes, filled the
+        Bela's disk. The next three runs recorded nothing, though the
+        instrument kept playing. Lesson: clear the recordings after every
+        rehearsal.
+      </li>
+      <li>
+        Only 21 of 34 catches made a drum sound. A short wait after each
+        catch ignored quick re-tosses. Without it, the replay caught all 34.
+      </li>
+      <li>
+        The rain only woke up for swirls. Now any movement starts it.
+      </li>
+      <li>
+        Rice spilled and fell through the weave, so the day before the
+        performance I switched to peanuts, and heard "some timbre change,
+        in a better way".
+      </li>
+    </ul>
+
+    <h2>The performance</h2>
+    <p>
+      On 8 December 2026, Nia played at the IDMT concert with two other new
+      instruments: Hannah Sophie Owens's The Modifyer, a three-in-one
+      guitar effect played from a box of knobs and sliders stuck onto the
+      guitar instead of a foot pedal, and Amira Ghourbandi's PlushTone, a
+      teddy bear that makes sound when you touch it. We went for a melodic piece. Nia was the percussion
+      and the harmonic bed, and Hannah and Amira played on top. We settled
+      on a chord progression that fits all three instruments' scales;
+      PlushTone is pentatonic too, like Nia.
+    </p>
+    <p>
+      The audience's main question was a good one: how does the sound
+      change with a different grain?
+    </p>
+    <p>
+      So I measured it from my old recordings. Peanuts came out much
+      louder than rice and about an octave darker. Most of their sound
+      lands right where the instrument's five notes sit, so they make the
+      basket ring harder. Rice is brighter, with more of its sound up high.
+      Changing the grain changes the whole instrument.
+    </p>
+
+    <figure>
+      <img src="media/performance.jpg" width="1600" height="900"
+        alt="Three performers on a dark stage in front of a big screen that
+        reads IDMT Concert and their names. On the left, Amira holds a
+        teddy bear; in the middle, Phong holds the plywood drum; on the
+        right, Hannah plays an electric guitar.">
+      <figcaption>
+        The IDMT concert, 8 December 2026: Amira Ghourbandi (PlushTone),
+        me (Nia) and Hannah Sophie Owens (The Modifyer).
+      </figcaption>
+    </figure>
+
+    <h2>What I learnt</h2>
+    <p>
+      The material leads. Swapping rice for peanuts changed Nia more than
+      any setting I tuned.
+    </p>
+    <p>
+      Recordings beat opinions: replaying real takes made every change
+      something I could hear and compare.
+    </p>
+    <p>
+      I wrote the code, test tools and analyses with an AI assistant,
+      Claude. I came up with the instrument and its gestures, built and
+      soldered the hardware, played every take and made every choice by
+      ear.
+    </p>
+    <p>
+      Working with AI let me learn and explore much faster. With no
+      electronics background, I caught up on wiring and circuit design and
+      used it straight away. In the code I was the orchestrator, planning
+      the parts and delegating the writing. That freed me for design,
+      hardware and sound, and, surprisingly, more time with people: in the
+      lab and rehearsing.
+    </p>
+    <p>
+      There are limits. My tray is smaller than a real
+      <span lang="vi">nia</span>, so the gestures are smaller too. A
+      <span lang="vi">nia</span> holds rice, not peanuts. The traditional
+      tuning clashes with instruments tuned like a piano. And so far, I am
+      the only player.
+    </p>
+    <p>
+      Next: a real <span lang="vi">nia</span>, a proper grain test, and
+      the instrument in the hands of people who actually winnow.
+    </p>
+
+    <h2 class="skip-count">More</h2>
+    <ul class="skip-count">
+      <li><a href="paper.html">Read the paper</a> (technical report, PDF).</li>
+      <li>
+        <a href="https://github.com/4nnta/bela-nia">Source code</a> (GitHub)
+      </li>
+    </ul>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p>
+        Vu Tuan Phong Pham · ECS742P Interactive Digital Multimedia Techniques ·
+        Queen Mary University of London · December 2026
+      </p>
+      <p>
+        Built on the Bela platform. Tuning after Ngô and Phan. Code, tools
+        and analyses written with the help of Claude (Anthropic).
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
