@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 56 640 296" width="640" height="296" role="img" aria-label="Buffer circuit for one piezo channel, as built">
+<style>
+  
+  
+  
+  text { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 17px; fill: #1b221e; }
+  .small { font-size: 15px; fill: #444; }
+  .w { stroke: #1b221e; stroke-width: 2; fill: none; }
+  .r { fill: #ffffff; stroke: #1b221e; stroke-width: 2; }
+  .amp { fill: #f2efe6; stroke: #1b221e; stroke-width: 2; }
+</style>
+<rect x="0" y="56" width="640" height="296" fill="#ffffff"/>
+  <!-- Piezo disc and its ground -->
+  <circle cx="45" cy="150" r="20" fill="#c9a24a" stroke="#1b221e" stroke-width="2"/>
+  <circle cx="45" cy="150" r="10" fill="#fff" stroke="#1b221e" stroke-width="1.5"/>
+  <text x="45" y="118" text-anchor="middle">piezo</text>
+  <path class="w" d="M45 170 L45 300"/>
+  <path class="w" d="M30 300 L60 300 M36 307 L54 307 M42 314 L48 314"/>
+
+  <!-- 47 kOhm in series -->
+  <path class="w" d="M65 150 L80 150"/>
+  <rect class="r" x="80" y="140" width="48" height="20" rx="2"/>
+  <text x="104" y="132" text-anchor="middle">47 kΩ</text>
+  <path class="w" d="M128 150 L205 150"/>
+  <circle cx="160" cy="150" r="4" fill="#1b221e"/>
+
+  <!-- 10 MOhm bias to the reference -->
+  <path class="w" d="M160 150 L160 172"/>
+  <rect class="r" x="150" y="172" width="20" height="46" rx="2"/>
+  <text x="96" y="200">10 MΩ</text>
+  <path class="w" d="M160 218 L160 245 L360 245"/>
+  <circle cx="360" cy="245" r="4" fill="#1b221e"/>
+  <text x="250" y="237" text-anchor="middle">1.65 V</text>
+
+  <!-- Op-amp follower -->
+  <polygon class="amp" points="205,90 205,170 285,130"/>
+  <text x="211" y="156">+</text>
+  <text x="211" y="116">−</text>
+  <text x="245" y="194" text-anchor="middle" class="small">½ MCP6002</text>
+  <path class="w" d="M285 130 L300 130 L300 70 L190 70 L190 110 L205 110"/>
+  <circle cx="300" cy="130" r="4" fill="#1b221e"/>
+
+  <!-- Output: 220 Ohm, 1 uF, 10 kOhm -->
+  <path class="w" d="M300 130 L318 130"/>
+  <rect class="r" x="318" y="120" width="44" height="20" rx="2"/>
+  <text x="340" y="112" text-anchor="middle">220 Ω</text>
+  <path class="w" d="M362 130 L386 130 M386 114 L386 146 M396 114 L396 146 M396 130 L420 130"/>
+  <text x="391" y="104" text-anchor="middle">1 µF</text>
+  <rect class="r" x="420" y="120" width="44" height="20" rx="2"/>
+  <text x="442" y="112" text-anchor="middle">10 kΩ</text>
+  <path class="w" d="M464 130 L494 130"/>
+  <circle cx="498" cy="130" r="4" fill="#fff" stroke="#1b221e" stroke-width="2"/>
+  <text x="508" y="126">Bela</text>
+  <text x="508" y="146">LINE IN</text>
+
+  <!-- 1.65 V reference: two 100 kOhm and 100 nF -->
+  <path class="w" d="M360 245 L360 236"/>
+  <rect class="r" x="350" y="190" width="20" height="46" rx="2"/>
+  <path class="w" d="M360 190 L360 178"/>
+  <text x="360" y="172" text-anchor="middle">3.3 V</text>
+  <text x="378" y="219">100 kΩ</text>
+  <path class="w" d="M360 245 L360 256"/>
+  <rect class="r" x="350" y="256" width="20" height="40" rx="2"/>
+  <path class="w" d="M360 296 L360 306"/>
+  <path class="w" d="M345 306 L375 306 M351 313 L369 313 M357 320 L363 320"/>
+  <text x="378" y="282">100 kΩ</text>
+  <path class="w" d="M360 245 L470 245 L470 262 M454 262 L486 262 M454 271 L486 271 M470 271 L470 306"/>
+  <path class="w" d="M455 306 L485 306 M461 313 L479 313 M467 320 L473 320"/>
+  <text x="494" y="272">100 nF</text>
+
+  <text x="12" y="344" class="small">One of two identical channels (wall disc → LINE IN right); the 1.65 V reference is shared.</text>
+</svg>

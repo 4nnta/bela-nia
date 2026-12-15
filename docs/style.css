@@ -4,33 +4,27 @@
  * and on GitHub Pages without a build step.
  */
 
-/* Colours: warm rice-paper light theme, checked for AA contrast. */
+/* Colours: the concert slide's watercolour palette (paper, ink, sage, sky,
+   bamboo). One light theme, like the slide. */
 :root {
-  --page-background: #faf7f0;
-  --text-colour: #1f1d1a;
-  --muted-text-colour: #4a463f;
-  --accent-colour: #3f5f2a;
-  --rule-colour: #d9d1c0;
-  --panel-background: #f1ebde;
+  color-scheme: light;
+  --page-background: #f4ecdd;
+  --text-colour: #3b3026;
+  --muted-text-colour: #5c4d3e;
+  --accent-colour: #4f6b45;
+  --sky-colour: #3f6679;
+  --bamboo-colour: #d2a766;
+  --rule-colour: #ddd0b8;
+  --panel-background: #fbf6ec;
   --todo-background: #fff1b8;
   --todo-text-colour: #3d2f00;
   --todo-border-colour: #c9a400;
   --content-width: 42rem;
-}
-
-/* Dark theme: its own colours, not an automatic inversion. */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --page-background: #1b1a17;
-    --text-colour: #ece7dc;
-    --muted-text-colour: #c4bdb0;
-    --accent-colour: #b3d395;
-    --rule-colour: #45413a;
-    --panel-background: #26241f;
-    --todo-background: #4a3d00;
-    --todo-text-colour: #fff6cc;
-    --todo-border-colour: #d8b300;
-  }
+  --body-font: "Nunito", ui-rounded, "SF Pro Rounded", system-ui,
+    -apple-system, "Segoe UI", sans-serif;
+  --hand-font: "Shantell Sans", "Chalkboard SE", "Segoe Print",
+    "Bradley Hand", cursive;
+  --title-font: "Merienda", "Apple Chancery", "Brush Script MT", cursive;
 }
 
 /* Base text: system fonts, comfortable line length and spacing. */
@@ -42,8 +36,7 @@ body {
   margin: 0;
   background: var(--page-background);
   color: var(--text-colour);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans",
-    "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--body-font);
   font-size: 1.0625rem;
   line-height: 1.65;
 }
@@ -125,12 +118,30 @@ h1 {
   margin: 2.5rem 0 0.25rem;
 }
 
+/* Section anchors land below the top of the window, not under it. */
+h2[id],
+figure[id] {
+  scroll-margin-top: 1.5rem;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 h2 {
-  font-size: 1.5rem;
+  font-family: var(--hand-font);
+  font-weight: 600;
+  font-size: 1.6rem;
   line-height: 1.25;
-  margin: 2.75rem 0 0.75rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--rule-colour);
+  margin: 3rem 0 0.9rem;
+  padding-bottom: 0.55rem;
+  background: url("media/brush.svg") left bottom / 9rem 0.75rem no-repeat;
 }
 
 .tagline {
@@ -164,8 +175,15 @@ figure video {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 6px;
+  box-sizing: border-box;
+  border: 8px solid #fbf6ec;
+  border-radius: 14px;
   background: var(--panel-background);
+  box-shadow: 0 10px 26px rgba(59, 48, 38, 0.16);
+}
+
+figcaption {
+  font-family: var(--body-font);
 }
 
 /* Tall photos stay a sensible height. */
@@ -269,4 +287,491 @@ p.todo {
   h2 {
     font-size: 1.3125rem;
   }
+}
+
+/* The virtual Nia (play.js). */
+.nia-stage {
+  position: relative;
+}
+
+.nia-player canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  background: #efe5d1;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.nia-start {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: max-content;
+  height: max-content;
+  padding: 0.8rem 1.4rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent-colour);
+  color: #fbf6ec;
+  font: inherit;
+  font-weight: 700;
+  box-shadow: 0 6px 16px rgba(59, 48, 38, 0.25);
+  cursor: pointer;
+}
+
+.nia-controls {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.nia-controls button {
+  flex: 1;
+  padding: 0.7rem;
+  border: 1px solid var(--muted-text-colour);
+  border-radius: 8px;
+  background: var(--panel-background);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+.nia-controls button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.nia-controls button.is-down {
+  background: var(--accent-colour);
+  color: #fbf6ec;
+}
+
+.nia-controls kbd {
+  font-size: 0.8em;
+  opacity: 0.7;
+}
+
+/* ------------------------------------------------------------------ */
+/* The side menu: beside the story on wide screens, a strip on phones. */
+.page {
+  max-width: 64rem;
+  margin: 0 auto;
+}
+
+.toc {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--page-background);
+  border-bottom: 1px solid var(--rule-colour);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.toc::-webkit-scrollbar {
+  display: none;
+}
+
+.toc-title {
+  display: none;
+}
+
+.toc ol {
+  display: flex;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0.5rem 1rem;
+  list-style: none;
+  white-space: nowrap;
+}
+
+.toc a {
+  display: block;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  color: var(--muted-text-colour);
+  font-size: 0.9375rem;
+  text-decoration: none;
+}
+
+.toc a:hover {
+  color: var(--text-colour);
+  background: var(--panel-background);
+}
+
+.toc a[aria-current="location"] {
+  color: var(--text-colour);
+  background: var(--panel-background);
+  font-weight: 600;
+}
+
+@media (min-width: 68rem) {
+  .page {
+    display: grid;
+    grid-template-columns: 13rem minmax(0, var(--content-width));
+    gap: 3rem;
+    justify-content: center;
+    padding: 0 1.5rem;
+  }
+
+  .page main {
+    margin: 0;
+    padding: 0;
+  }
+
+  .toc {
+    top: 1.5rem;
+    align-self: start;
+    margin-top: 2.5rem;
+    background: none;
+    border-bottom: 0;
+    overflow: visible;
+  }
+
+  .toc-title {
+    display: block;
+    margin: 0 0 0.5rem 0.75rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted-text-colour);
+  }
+
+  .toc ol {
+    display: block;
+    padding: 0;
+    white-space: normal;
+    border-left: 2px solid var(--rule-colour);
+  }
+
+  .toc a {
+    margin-left: -2px;
+    padding: 0.35rem 0.75rem;
+    border-left: 2px solid transparent;
+    border-radius: 0 6px 6px 0;
+    line-height: 1.35;
+  }
+
+  .toc a[aria-current="location"] {
+    border-left-color: var(--accent-colour);
+  }
+}
+
+/* Diagrams sit on white cards, readable in both themes. */
+figure.diagram img {
+  padding: 0.75rem;
+  background: #ffffff;
+  border: 1px solid var(--rule-colour);
+  box-sizing: border-box;
+}
+
+/* The top bar lines up with the banner and the menu. */
+.site-header-inner {
+  max-width: 64rem;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+/* The controls for the virtual Nia: short, in a table. */
+.nia-help {
+  margin-top: 0.75rem;
+  font-size: 0.9375rem;
+}
+
+.nia-help-lead {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+}
+
+.nia-keys {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.nia-keys th,
+.nia-keys td {
+  padding: 0.35rem 0.6rem;
+  border-bottom: 1px solid var(--rule-colour);
+  text-align: left;
+  vertical-align: top;
+}
+
+.nia-keys thead th {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted-text-colour);
+}
+
+.nia-keys tbody th {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.nia-keys kbd {
+  display: inline-block;
+  min-width: 1.4em;
+  padding: 0.05rem 0.4rem;
+  border: 1px solid var(--rule-colour);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: var(--panel-background);
+  font-family: inherit;
+  font-size: 0.875em;
+  text-align: center;
+}
+
+.nia-help-note {
+  margin: 0.5rem 0 0;
+  color: var(--muted-text-colour);
+}
+
+/* ------------------------------------------------------------------ */
+/* The banner, like the concert slide: the taped photo on the left, the */
+/* vine, the name and the tagline on the right, on watercolour washes. */
+.hero {
+  position: relative;
+}
+
+.hero-washes {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-inner {
+  position: relative;
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 3.5rem 1.5rem 3rem;
+  display: flex;
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5rem);
+  --photo-width: clamp(12rem, 26vw, 19rem);
+}
+
+.hero-photo {
+  position: relative;
+  flex: none;
+  width: var(--photo-width);
+  transform: rotate(-2deg);
+}
+
+.hero-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  box-sizing: border-box;
+  border: 10px solid #fbf6ec;
+  border-radius: 16px;
+  box-shadow: 0 16px 38px rgba(59, 48, 38, 0.22);
+}
+
+/* The washi tape: the slide's strip, scaled to the photo. */
+.hero-tape {
+  position: absolute;
+  left: calc(var(--photo-width) * -0.155);
+  top: calc(var(--photo-width) * -0.14);
+  width: calc(var(--photo-width) * 1.395);
+  pointer-events: none;
+}
+
+.hero-tape svg,
+.hero-vine svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hero-text {
+  flex: 1;
+  text-align: center;
+}
+
+.hero-vine {
+  max-width: 30rem;
+  margin: 0 auto -0.5rem;
+}
+
+.hero-name {
+  margin: 0;
+  font-family: var(--title-font);
+  font-weight: 700;
+  font-size: clamp(4.5rem, 12vw, 8.5rem);
+  line-height: 1.05;
+  color: var(--text-colour);
+}
+
+.hero-tagline {
+  margin: 0.4rem 0 0;
+  font-size: clamp(1.15rem, 2.4vw, 1.6rem);
+  color: var(--muted-text-colour);
+}
+
+@media (max-width: 40rem) {
+  .hero-inner {
+    flex-direction: column;
+    padding-top: 2.5rem;
+    --photo-width: min(70vw, 16rem);
+  }
+}
+
+/* How you play it: the slide's three drawings in a row. */
+.art-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0 1.25rem;
+}
+
+.art-row svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.art-eyebrow {
+  margin: 0.25rem 0 0;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-colour);
+}
+
+.art-lead {
+  margin: 0.1rem 0 0;
+  font-family: var(--hand-font);
+  font-weight: 500;
+  font-size: 1.15rem;
+  line-height: 1.2;
+}
+
+@media (max-width: 36rem) {
+  .art-row {
+    grid-template-columns: 1fr;
+    max-width: 18rem;
+  }
+}
+
+/* The side menu and the controls table, in the slide's colours. */
+.toc a[aria-current="location"] {
+  color: var(--accent-colour);
+}
+
+.site-name {
+  font-family: var(--title-font);
+}
+
+/* ------------------------------------------------------------------ */
+/* Watercolour washes bleeding in from the edges, as on the slide: one */
+/* small picture, fixed behind the page. */
+body {
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: #f4ecdd url("media/washes.jpg") center / cover no-repeat;
+}
+
+.site-header,
+.toc {
+  background: transparent;
+}
+
+@media (max-width: 67.99rem) {
+  .toc {
+    background: rgba(244, 236, 221, 0.92);
+  }
+}
+
+/* The calligraphy title (Zapfino, as a picture). */
+.hero-name img {
+  display: block;
+  width: clamp(15rem, 40vw, 27rem);
+  height: auto;
+  margin: 0 auto;
+}
+
+/* Every photo and figure is taped on, like the photo in the banner. */
+figure.taped {
+  position: relative;
+}
+
+figure.taped::before,
+figure.taped::after {
+  content: "";
+  position: absolute;
+  top: -0.7rem;
+  z-index: 2;
+  width: 5.5rem;
+  height: 1.75rem;
+  background: url("media/tape-sage.svg") center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+figure.taped::before {
+  left: -1.4rem;
+  transform: rotate(-36deg);
+}
+
+figure.taped::after {
+  right: -1.4rem;
+  transform: rotate(34deg);
+  background-image: url("media/tape-bamboo.svg");
+}
+
+/* Photos sit a little crooked, like the banner's; diagrams stay straight. */
+figure.photo img {
+  transform: rotate(-0.6deg);
+}
+
+figure.photo:nth-of-type(even) img {
+  transform: rotate(0.5deg);
+}
+
+/* The 3D drum (drum-3d.html), framed like the photos. */
+figure.model iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  box-sizing: border-box;
+  border: 8px solid #fbf6ec;
+  border-radius: 14px;
+  background: #efe5d1;
+  box-shadow: 0 10px 26px rgba(59, 48, 38, 0.16);
+}
+
+/* The top-left name: the title's Zapfino lettering, small. */
+.site-name img {
+  display: block;
+  width: auto;
+  height: 2.6rem;
+}
+
+.site-header-inner {
+  align-items: center;
+}
+
+/* Captions read as captions: small, italic, muted, with a sage line. */
+figcaption {
+  margin-top: 0.7rem;
+  padding-left: 0.75rem;
+  border-left: 2px solid rgba(79, 107, 69, 0.45);
+  font-size: 0.875rem;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--muted-text-colour);
 }

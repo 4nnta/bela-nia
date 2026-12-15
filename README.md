@@ -27,7 +27,7 @@ Queen Mary University of London, December 2026.
 | `basket/` | **The instrument**: the Bela C++ project (`render.cpp` plus headers). Every number to tune is in `Settings.h`. Its README explains the voices, how to put it on the Bela, a bench test in build order, the recorded takes and a tuning table. |
 | `tests/piezo-bench-test/` | First hardware test: hear the two piezos in headphones and see them on the Bela scope. |
 | `tests/piezo-recorder/` | Records both line inputs to a WAV file on the Bela, for placement tests. |
-| `docs/` | The project website (served by GitHub Pages): the story for a general audience, the 2-minute demo video, photos and the paper (PDF). |
+| `docs/` | The project website (served by GitHub Pages): the story for a general audience, the 2-minute demo video, photos, diagrams, a virtual Nia to play in the browser with real recordings of the instrument (`play.js`, `clips.js`), the laser-cut drum in 3D (`drum-3d.html`) and the paper (PDF). |
 | `offline/` | Tools that run on a laptop, using the instrument's own headers. `take_replay.cpp` replays a recorded take (the raw piezos plus the sensor log) through the same audio code, so a change can be heard and compared before it goes on the board. Also: the buzz-repair test, a loop demo, the early rain tests and a practice sample pack renderer. |
 
 ## Hardware
